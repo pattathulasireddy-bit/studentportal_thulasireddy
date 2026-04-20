@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Futuristic Student Form</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+
+    background: linear-gradient(270deg, #ff00cc, #3333ff, #00fff7);
+    background-size: 600% 600%;
+    animation: gradientBG 10s ease infinite;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Animated gradient */
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* Floating particles */
+body::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: url('https://www.transparenttextures.com/patterns/stardust.png');
+    opacity: 0.3;
+}
+
+/* Container */
+.container {
+    width: 420px;
+    padding: 25px;
+    border-radius: 20px;
+
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(25px);
+
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    box-shadow: 0 0 40px rgba(0,0,0,0.5);
+
+    color: white;
+    position: relative;
+}
+
+/* Neon border */
+.container::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 20px;
+    background: linear-gradient(45deg, #ff00cc, #00fff7, #3333ff);
+    z-index: -1;
+    filter: blur(10px);
+}
+
+/* Progress bar */
+.progress {
+    height: 5px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 25%;
+    background: linear-gradient(90deg, #00fff7, #ff00cc);
+    transition: 0.5s;
+}
+
+/* Heading */
+h2 {
+    text-align: center;
+    margin-bottom: 15px;
+    text-shadow: 0 0 15px #00fff7;
+}
+
+/* Inputs */
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+
+    border-radius: 10px;
+    border: none;
+    outline: none;
+
+    background: rgba(255,255,255,0.2);
+    color: white;
+    transition: 0.3s;
+}
+
+input:focus, select:focus {
+    transform: scale(1.05);
+    box-shadow: 0 0 10px #00fff7;
+}
+
+/* Buttons */
+.buttons {
+    display: flex;
+    justify-content: space-between;
+}
+
+button {
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: none;
+
+    background: linear-gradient(45deg, #ff00cc, #00fff7);
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+/* Steps */
+.step { display: none; }
+.step.active { display: block; }
+
+/* Quiz result */
+#quizResult {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 20px;
+    font-weight: bold;
+    animation: glow 1s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 5px #fff; }
+    to { text-shadow: 0 0 20px #00fff7; }
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<div class="progress">
+    <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<!-- STEP 1 -->
+<div class="step active" id="step1">
+<h2>Personal Info</h2>
+<input type="text" id="firstName" placeholder="First Name">
+<input type="text" id="lastName" placeholder="Last Name">
+<input type="email" id="email" placeholder="Email">
+<select id="course">
+<option value="">Course</option>
+<option>BCA</option>
+<option>BBA</option>
+<option>B.Tech</option>
+</select>
+<div class="buttons">
+<span></span>
+<button onclick="nextStep(2)">Next</button>
+</div>
+</div>
+
+<!-- STEP 2 -->
+<div class="step" id="step2">
+<h2>Academic Info</h2>
+<input type="text" id="enroll" placeholder="Enrollment">
+<input type="text" id="section" placeholder="Section">
+<input type="text" id="division" placeholder="Division">
+<div class="buttons">
+<button onclick="nextStep(1)">Back</button>
+<button onclick="showReview()">Next</button>
+</div>
+</div>
+
+<!-- STEP 3 -->
+<div class="step" id="step3">
+<h2>Review</h2>
+<p id="reviewData"></p>
+<div class="buttons">
+<button onclick="nextStep(2)">Back</button>
+<button onclick="nextStep(4)">Quiz</button>
+</div>
+</div>
+
+<!-- STEP 4 -->
+<div class="step" id="step4">
+<h2>Quiz 🎯</h2>
+
+<p>HTML stands for? hyper text markup language</p>
+<select id="q1">
+<option value="0">Wrong</option>
+<option value="1">Correct</option>
+</select>
+
+<p>CSS is used for?</p>
+<select id="q2">
+<option value="1">Styling</option>
+<option value="0">Interactivity</option>
+</select>
+
+<p>JS is used for?</p>
+<select id="q3">
+<option value="1">Interactivity</option>
+<option value="0">style</option>
+</select>
+
+<div class="buttons">
+<button onclick="nextStep(3)">Back</button>
+<button onclick="checkQuiz()">Submit</button>
+</div>
+
+<p id="quizResult"></p>
+
+</div>
+
+</div>
+
+<script>
+function nextStep(step) {
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    document.getElementById('step' + step).classList.add('active');
+
+    let progress = (step - 1) * 25;
+    document.getElementById('progressBar').style.width = progress + "%";
+}
+
+function showReview() {
+    reviewData.innerHTML = `
+    Name: ${firstName.value} ${lastName.value}<br>
+    Email: ${email.value}<br>
+    Course: ${course.value}<br>
+    Enrollment: ${enroll.value}<br>
+    Section: ${section.value}<br>
+    Division: ${division.value}`;
+    nextStep(3);
+}
+
+function checkQuiz() {
+    let score = Number(q1.value) + Number(q2.value) + Number(q3.value);
+    let res = document.getElementById("quizResult");
+
+    if(score >= 2){
+        res.innerHTML = "🏆 YOU WON 🚀";
+        res.style.color = "#00fff7";
+    } else {
+        res.innerHTML = "💀 YOU LOST ⚡";
+        res.style.color = "#ff00cc";
+    }
+}
+</script>
+
+</body>
+</html>
+```
